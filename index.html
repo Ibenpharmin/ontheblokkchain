@@ -392,7 +392,7 @@
   <div class="card"><h3>THE $3 TRILLION IOU</h3>
     <p>The current OFF THE DOME piece — the long-form educational drop, live now.</p>
     <p><a href="https://open.spotify.com/episode/5hy4Mmpcwo2ITpCgerj1wP">Listen &#8599;</a> · <a href="#" onclick="document.querySelector('.tab[data-p=&quot;shows&quot;]').click();return false;">Read it under SHOWS</a></p></div>
-  <div class="card"><span class="pill">LEVEL 1 — NORMIE</span><h3>WHAT'S BITCOIN?</h3>
+  <div class="card" id="whats-bitcoin"><span class="pill">LEVEL 1 — NORMIE</span><h3>WHAT'S BITCOIN?</h3>
     <p>Bitcoin is digital money that no bank or government controls.</p>
     <p>That sentence breaks people's brains the first time they hear it, because money — as far as most of us have ever known it — always comes from somewhere official. A bank prints it, a government backs it, a company processes it. Bitcoin has none of that. No headquarters, no CEO, no customer service line. Just code, and thousands of computers around the world running it.</p>
     <p>It started with a paper. On October 31, 2008, someone — or some group — calling themselves Satoshi Nakamoto posted a nine-page document called "Bitcoin: A Peer-to-Peer Electronic Cash System." Nobody knows who Satoshi really is, and it might stay that way forever. What matters is what the paper described: a way for strangers to send value to each other over the internet without asking anyone's permission first.</p>
@@ -4601,6 +4601,24 @@
         })
         .finally(function(){ btn.disabled = false; btn.textContent = 'SEND IT'; });
     });
+  })();
+  /* Deep links: #learn opens LEARN, #whats-bitcoin opens LEARN and jumps to the card */
+  (function(){
+    var h = (location.hash || '').slice(1);
+    if(!h) return;
+    var tab = null, el = null;
+    if(h === 'learn'){ tab = document.querySelector('.tab[data-p="learn"]'); }
+    else {
+      el = document.getElementById(h);
+      if(el){
+        var page = el.closest ? el.closest('.page') : null;
+        if(page && page.id && page.id.indexOf('p-') === 0){
+          tab = document.querySelector('.tab[data-p="' + page.id.slice(2) + '"]');
+        }
+      }
+    }
+    if(tab) tab.click();
+    if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 150);
   })();
 </script>
 </body>
